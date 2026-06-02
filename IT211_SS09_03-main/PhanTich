@@ -1,0 +1,12 @@
+# Phân tích hiệu năng: Parameterized {} vs Toán tử +
+
+### 1. Sử dụng toán tử cộng chuỗi (+)
+* **Cơ chế:** Java thực hiện phép cộng chuỗi trước khi gọi phương thức log.
+* **Nhược điểm:** Tạo ra nhiều đối tượng chuỗi tạm thời trên bộ nhớ Heap.
+* **Hệ quả:** Gây lãng phí tài nguyên CPU và bộ nhớ vô ích.
+* **Tác hại:** Ngay cả khi tắt mức log đó, phép cộng chuỗi vẫn diễn ra.
+
+### 2. Sử dụng Parameterized ({})
+* **Cơ chế:** Chuỗi chỉ được định dạng khi mức log đó được kích hoạt.
+* **Ưu điểm:** Tránh việc khởi tạo các chuỗi không cần thiết.
+* **Hệ quả:** Tiết kiệm tài nguyên bộ nhớ và tối ưu hiệu năng CPU.
